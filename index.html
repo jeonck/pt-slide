@@ -32,6 +32,9 @@
     background: var(--surface); border: 1px solid var(--border);
     padding: 20px; display: flex; flex-direction: column; gap: 10px;
   }
+  .card.feature { grid-column: 1 / -1; border-color: var(--accent); }
+  .card.feature h3 { font-size: 1.35rem; }
+  .card.feature p { font-size: 1rem; }
   .card h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
   .card p { color: var(--muted); font-size: 0.94rem; flex: 1; }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -59,6 +62,16 @@
 
   <h2>덱 21종</h2>
   <div class="cards">
+    <div class="card feature">
+      <h3>번들 스타일 92종 견본</h3>
+      <p><code>slides-grab list-styles</code>가 출력하는 스타일마다 한 장씩. 스타일 고를 때 보는 카탈로그</p>
+      <p class="meta">92장 · 92종 전부</p>
+      <div class="links">
+        <a href="./decks/style-showcase/viewer.html">뷰어 열기</a>
+        <a class="ghost" href="./decks/style-showcase/slides-grab-style-showcase.pdf">PDF</a>
+        <a class="ghost" href="./decks/style-showcase/slides-grab-style-showcase.pptx">PPTX</a>
+      </div>
+    </div>
     <div class="card">
       <h3>인공지능의 미래와 업무 자동화</h3>
       <p>사내 공유용 한국어 발표 덱. 커버 → 변화 진단 → 자동화 3단계 → 도입 준비 → Q&amp;A</p>
@@ -257,16 +270,6 @@
         <a href="./decks/architecture-styles/viewer.html">뷰어 열기</a>
         <a class="ghost" href="./decks/architecture-styles/architecture-styles.pdf">PDF</a>
         <a class="ghost" href="./decks/architecture-styles/architecture-styles.pptx">PPTX</a>
-      </div>
-    </div>
-    <div class="card">
-      <h3>번들 스타일 92종 견본</h3>
-      <p>`slides-grab list-styles`가 출력하는 스타일마다 한 장씩. 스타일 고를 때 보는 카탈로그</p>
-      <p class="meta">92장 · <code>92종 전부</code></p>
-      <div class="links">
-        <a href="./decks/style-showcase/viewer.html">뷰어 열기</a>
-        <a class="ghost" href="./decks/style-showcase/slides-grab-style-showcase.pdf">PDF</a>
-        <a class="ghost" href="./decks/style-showcase/slides-grab-style-showcase.pptx">PPTX</a>
       </div>
     </div>
   </div>

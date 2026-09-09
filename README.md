@@ -11,6 +11,7 @@
 
 | 덱 | 내용 | 장수 | 스타일 |
 |---|---|---|---|
+| [`decks/style-showcase`](decks/style-showcase/) | **번들 스타일 92종 견본** — `slides-grab list-styles`가 출력하는 스타일마다 한 장씩. 스타일 고를 때 보는 카탈로그 | 92 | 92종 전부 |
 | [`decks/test-deck`](decks/test-deck/) | **인공지능의 미래와 업무 자동화** — 사내 공유용 한국어 발표 덱. 커버 → 변화 진단 → 자동화 3단계 → 도입 준비 → Q&A | 5 | `ppt-korea-policy-navy` |
 | [`decks/agentic-rag`](decks/agentic-rag/) | **From RAG to Agentic RAG** — 영어 기술 덱. 클래식 RAG의 한계 → 검색이 루프가 되는 전환 → 도입 패턴 → 비용과 결정 → Q&A | 6 | `ppt-blueprint-schematic-deck` |
 | [`decks/mlops-platform`](decks/mlops-platform/) | **MLOps Platform Roadmap** — 영어 컨설팅 익스히빗. 진단 → 역량 지도 → 3단계 시퀀스 → build vs buy → 결정 → 논의 | 7 | `ppt-consulting-precision-grid` |
@@ -31,7 +32,6 @@
 | [`decks/prod-access`](decks/prod-access/) | **Who gets into production** — 영어 IR 네이비+골드 덱. 상시 권한이 쌓이는 이유 → 최소 권한의 실제 비용 → 승격 기록이 담아야 하는 것 → 아무도 읽지 않는 기록 → 결정 | 6 | `ppt-goldman-ir-deck` |
 | [`decks/lean-software-development`](decks/lean-software-development/) | **Lean Software Development** — 한국어 통합보고서 톤 덱. TPS 낭비 제거 철학 → 7가지 원칙 → 7가지 낭비(Muda) → 기대 효과. 본문은 발표자가 장별로 지정한 원문 | 5 | `ppt-naver-integrated-report-award` |
 | [`decks/architecture-styles`](decks/architecture-styles/) | **Architecture styles: what actually tells them apart** — 영어 전략 컨설팅 익스히빗. 라벨은 결정이 아니다 → 구분하는 네 질문 → 다섯 스타일 비교표 → 라벨과 답이 어긋날 때 → 결정 | 6 | `ppt-strategy-navy-deck` |
-| [`decks/style-showcase`](decks/style-showcase/) | **번들 스타일 92종 견본** — `slides-grab list-styles`가 출력하는 스타일마다 한 장씩. 스타일 고를 때 보는 카탈로그 | 92 | 92종 전부 |
 
 각 덱 폴더의 `README.md`에 그 덱의 구성·판단·재생성 방법이 있다.
 스타일 92종 전체 목록(각 스타일의 id·축·색)은 [style-showcase README의 표](decks/style-showcase/README.md#스타일-92종-전체-목록)에 있다.
@@ -40,6 +40,7 @@
 
 | | HTML | GitHub에서 보기 | 로컬 미리보기 |
 |---|---|---|---|
+| style-showcase | `slide-01.html` … `slide-92.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/style-showcase/viewer.html)** · [PDF](decks/style-showcase/slides-grab-style-showcase.pdf) · [PPTX](decks/style-showcase/slides-grab-style-showcase.pptx) · [이미지](decks/style-showcase/README.md#브라우저에서-바로-보기) | [`viewer.html`](decks/style-showcase/viewer.html) |
 | test-deck | `slide-01.html` … `slide-05.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/test-deck/viewer.html)** · [PDF](decks/test-deck/ai-automation-deck.pdf) · [PPTX](decks/test-deck/ai-automation-deck.pptx) · [이미지](decks/test-deck/preview/) | [`viewer.html`](decks/test-deck/viewer.html) |
 | agentic-rag | `slide-01.html` … `slide-06.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/agentic-rag/viewer.html)** · [PDF](decks/agentic-rag/agentic-rag.pdf) · [PPTX](decks/agentic-rag/agentic-rag.pptx) · [이미지](decks/agentic-rag/preview/) | [`viewer.html`](decks/agentic-rag/viewer.html) |
 | mlops-platform | `slide-01.html` … `slide-07.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/mlops-platform/viewer.html)** · [PDF](decks/mlops-platform/mlops-platform.pdf) · [PPTX](decks/mlops-platform/mlops-platform.pptx) · [이미지](decks/mlops-platform/preview/) | [`viewer.html`](decks/mlops-platform/viewer.html) |
@@ -60,7 +61,6 @@
 | prod-access | `slide-01.html` … `slide-06.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/prod-access/viewer.html)** · [PDF](decks/prod-access/prod-access.pdf) · [PPTX](decks/prod-access/prod-access.pptx) · [이미지](decks/prod-access/preview/) | [`viewer.html`](decks/prod-access/viewer.html) |
 | lean-software-development | `slide-01.html` … `slide-05.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/lean-software-development/viewer.html)** · [PDF](decks/lean-software-development/lean-software-development.pdf) · [PPTX](decks/lean-software-development/lean-software-development.pptx) · [이미지](decks/lean-software-development/preview/) | [`viewer.html`](decks/lean-software-development/viewer.html) |
 | architecture-styles | `slide-01.html` … `slide-06.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/architecture-styles/viewer.html)** · [PDF](decks/architecture-styles/architecture-styles.pdf) · [PPTX](decks/architecture-styles/architecture-styles.pptx) · [이미지](decks/architecture-styles/preview/) | [`viewer.html`](decks/architecture-styles/viewer.html) |
-| style-showcase | `slide-01.html` … `slide-92.html` | **[뷰어](https://jeonck.github.io/pt-slide/decks/style-showcase/viewer.html)** · [PDF](decks/style-showcase/slides-grab-style-showcase.pdf) · [PPTX](decks/style-showcase/slides-grab-style-showcase.pptx) · [이미지](decks/style-showcase/README.md#브라우저에서-바로-보기) | [`viewer.html`](decks/style-showcase/viewer.html) |
 
 > **저장소 안의 `.html`을 GitHub에서 클릭하면 페이지가 아니라 소스 코드가 보인다.** GitHub은 저장소 트리의
 > `.html`을 렌더링하지 않고 텍스트로 서빙하기 때문이고, 파일이 잘못된 게 아니다.

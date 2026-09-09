@@ -21,12 +21,18 @@ const README = readFileSync('README.md', 'utf8');
 // | [`decks/<name>`](decks/<name>/) | **Title** — description | N | `style` |
 const ROW = /^\| \[`decks\/([a-z0-9-]+)`\]\([^)]*\) \| \*\*(.+?)\*\*\s*—\s*(.*?) \| (\d+) \| (.+?) \|$/gm;
 
+// The style catalogue is what someone browsing the site needs first — you pick a
+// style before you have a deck — so it leads the grid, full width.
+const FEATURED = 'style-showcase';
+
 const decks = [...README.matchAll(ROW)].map(([, name, title, desc, count, style]) => ({
   name,
   title,
   desc: desc.trim(),
   count: Number(count),
   style: style.replace(/`/g, '').trim(),
+  // "92종 전부" is prose, not a style id — only ids get the code face.
+  styleIsId: style.trim().startsWith('`'),
   pdf: globSync(`decks/${name}/*.pdf`)[0],
   pptx: globSync(`decks/${name}/*.pptx`)[0],
 }));
@@ -34,11 +40,13 @@ const decks = [...README.matchAll(ROW)].map(([, name, title, desc, count, style]
 if (!decks.length) throw new Error('no deck rows matched in README.md — has the table changed shape?');
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Descriptions are markdown cells, so `backticks` in them are code spans, not literals.
+const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 
-const card = (d) => `    <div class="card">
+const card = (d) => `    <div class="card${d.name === FEATURED ? ' feature' : ''}">
       <h3>${esc(d.title)}</h3>
-      <p>${esc(d.desc)}</p>
-      <p class="meta">${d.count}장 · <code>${esc(d.style)}</code></p>
+      <p>${rich(d.desc)}</p>
+      <p class="meta">${d.count}장 · ${d.styleIsId ? `<code>${esc(d.style)}</code>` : esc(d.style)}</p>
       <div class="links">
         <a href="./decks/${d.name}/viewer.html">뷰어 열기</a>${
   d.pdf ? `\n        <a class="ghost" href="./${d.pdf}">PDF</a>` : ''}${
@@ -57,7 +65,7 @@ const body = `<body>
 
   <h2>덱 ${decks.length}종</h2>
   <div class="cards">
-${decks.map(card).join('\n')}
+${[...decks].sort((a, b) => (b.name === FEATURED) - (a.name === FEATURED)).map(card).join('\n')}
   </div>
 
   <p class="note">
@@ -75,7 +83,7 @@ ${decks.map(card).join('\n')}
 `;
 
 const head = readFileSync('index.html', 'utf8').split('<body>')[0];
-const extraCss = head.includes('.card .meta')
+let extraCss = head.includes('.card .meta')
   ? head
   : head.replace(
       '  .note {',
@@ -84,6 +92,16 @@ const extraCss = head.includes('.card .meta')
       '  kbd { font: inherit; font-size: 0.9em; border: 1px solid var(--border); padding: 0 5px; }\n' +
       '  .note {',
     );
+
+if (!extraCss.includes('.card.feature')) {
+  extraCss = extraCss.replace(
+    '  .card h3 {',
+    '  .card.feature { grid-column: 1 / -1; border-color: var(--accent); }\n' +
+    '  .card.feature h3 { font-size: 1.35rem; }\n' +
+    '  .card.feature p { font-size: 1rem; }\n' +
+    '  .card h3 {',
+  );
+}
 
 writeFileSync('index.html', extraCss + body);
 console.log(`index.html: ${decks.length} deck(s)`);
